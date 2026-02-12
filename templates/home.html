@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FWI Prediction</title>
+</head>
+<body>
+
+    <h1>FWI Prediction</h1>
+
+    <!-- Main Input For Receiving Query to our ML -->
+     <form action="{{ url_for('predict_datapoint') }}" method="post">
+
+    <input type="number" name="Temperature" placeholder="Temperature"
+           min="0" max="50" step="1" required><br><br>
+
+    <input type="number" name="RH" placeholder="RH"
+           min="0" max="100" step="1" required><br><br>
+
+    <input type="number" name="Ws" placeholder="Ws"
+           min="0" max="50" step="1" required><br><br>
+
+    <input type="number" name="Rain" placeholder="Rain"
+           min="0" max="20" step="0.1" required><br><br>
+
+    <input type="number" name="FFMC" placeholder="FFMC"
+           min="0" max="100" step="0.1" required><br><br>
+
+    <input type="number" name="DMC" placeholder="DMC"
+           min="0" max="300" step="0.1" required><br><br>
+
+    <input type="number" name="ISI" placeholder="ISI"
+           min="0" max="50" step="0.1" required><br><br>
+
+    <input type="number" name="Classes" placeholder="Classes"
+           min="0" max="1" step="1" required><br><br>
+
+    <input type="number" name="Region" placeholder="Region"
+           min="0" max="1" step="1" required><br><br>
+
+    <button type="submit">Predict</button>
+
+</form>
+
+
+    
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    <h2>
+        THE FWI prediction is {{ result }}
+    </h2>
+
+</body>
+</html>
